@@ -1,0 +1,28 @@
+[gd_resource type="TileSet" load_steps=6 format=3 uid="uid://boprp8ajuimjj"]
+
+[ext_resource type="Texture2D" uid="uid://cbce0npgxpe4h" path="res://assets/tiles/Tiles/Sand/tile_0000.png" id="1_go6m7"]
+[ext_resource type="Texture2D" uid="uid://c1edbex6t00da" path="res://assets/transparent18.png" id="2_3shb7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s7yrb"]
+texture = ExtResource("1_go6m7")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kaigu"]
+vertices = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)])
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_51nq6"]
+texture = ExtResource("2_3shb7")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kaigu")
+
+[resource]
+tile_size = Vector2i(18, 18)
+physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
+sources/0 = SubResource("TileSetAtlasSource_s7yrb")
+sources/1 = SubResource("TileSetAtlasSource_51nq6")
